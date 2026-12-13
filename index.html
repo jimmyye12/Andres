@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Feliz cumpleaños, Guadalupe!</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 10% 10%,#fff0f6,transparent 55%),linear-gradient(135deg,#e0d5ff,#ffcddd);font-family:Georgia,serif;color:#623759;overflow-x:hidden}.card{position:relative;z-index:1;width:min(100%,610px);padding:42px 30px;text-align:center;background:rgba(255,255,255,.88);border:1px solid white;border-radius:32px;box-shadow:0 20px 80px #75468b30;animation:appear 1s ease-out}.card:before{content:'';position:absolute;inset:10px;border:1px solid #e9b9dc;border-radius:24px;pointer-events:none}.eyebrow{font:600 11px system-ui;letter-spacing:4px;text-transform:uppercase;color:#a04e83}.bigheart{font-size:56px;display:inline-block;color:#d95588;animation:beat 1.8s infinite}h1{font-size:clamp(32px,7vw,52px);font-weight:normal;margin:8px 0;color:#9e4079}h2{font-size:clamp(40px,10vw,72px);font-weight:normal;font-style:italic;margin:0 0 20px;color:#733b91}.line{display:flex;align-items:center;gap:14px;justify-content:center;color:#d95588;margin:18px auto}.line:before,.line:after{content:'';height:1px;width:70px;background:#e8bad4}p{font-size:clamp(17px,4vw,21px);line-height:1.7;margin:12px auto;max-width:460px}.wish{font-style:italic;color:#a04e83}button{margin:20px 0 8px;border:0;border-radius:40px;padding:15px 24px;background:linear-gradient(110deg,#a34d9a,#d94f82);color:white;font:600 15px system-ui;cursor:pointer;box-shadow:0 8px 20px #b74b8640}button:hover{filter:brightness(1.1)}button:focus-visible{outline:3px solid #733b91;outline-offset:4px}.note{font:14px system-ui;color:#82436f;min-height:22px}.particle{position:fixed;bottom:-60px;pointer-events:none;z-index:0;animation:float var(--duration) linear forwards;left:var(--left);color:var(--color);font-size:var(--size)}.burst{position:fixed;z-index:2;pointer-events:none;animation:burst 1.8s ease-out forwards;left:50%;top:55%;font-size:var(--size);color:var(--color)}@keyframes float{to{transform:translate(var(--drift),-120vh) rotate(35deg);opacity:0}}@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}@keyframes beat{50%{transform:scale(1.16)}}@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}.particle,.burst{display:none}}@media(max-width:400px){.card{padding:30px 21px}}
+
+/* Colores de alto contraste para facilitar la lectura */
+:root{color-scheme:light}body{color:#24172f}.card{background:#fff9fd;color:#24172f}.eyebrow{color:#57213f}h1{color:#65133f}h2{color:#482064}p{color:#24172f;font-weight:500}.wish{color:#65133f;font-weight:600}.note{color:#482064}button{background:#70254f;color:#ffffff}button:hover{filter:brightness(1.08)}
+.music{margin:24px auto 4px;padding:16px;border:1px solid #e9b9dc;border-radius:20px;background:#f8eaf4}.music button{margin:8px 0}.music small{display:block;font:14px system-ui;color:#482064}.music audio{width:100%;margin-top:12px}
+button{position:relative;z-index:5;touch-action:manipulation;pointer-events:auto} .particle,.burst,.card:before{pointer-events:none!important} audio{display:block;width:100%;max-width:420px;margin:12px auto}</style>
+</head>
+<body>
+<main class="card">
+<div class="eyebrow">✦ Un día muy especial ✦</div>
+<div class="bigheart" aria-hidden="true">♥</div>
+<h1>¡Feliz cumpleaños!</h1>
+<h2>Guadalupe</h2>
+<div class="line" aria-hidden="true">♡</div>
+<p>Hoy es tu cumpleaños, un día especial para ti y para todos los que tenemos la dicha de quererte.</p>
+<p>Disfruta cada instante, vive al máximo, sueña en grande y que la vida siempre te encuentre sonriendo.</p>
+<p>Que este nuevo año de vida esté lleno de amor, salud, alegría y momentos que guardes para siempre en tu corazón.</p>
+<p class="wish">¡Muchas felicidades, Guadalupe!<br>Que nunca te falten motivos para sonreír. ♥</p>
+<button type="button" id="love">Recibe un abrazo y mucho cariño ♡</button>
+<div class="note" id="note" role="status"></div>
+<section class="music" aria-label="Dedicatoria musical"><small>Una canción especial para ti ♡</small><p style="font-size:16px;margin:6px auto">Amor completo — Mon Laferte</p><button type="button" id="musicButton" type="button">♫ Escucha esto, es para ti ♥</button><audio id="song" controls preload="metadata" src="musica.mp3"></audio><small id="musicStatus" role="status"></small></section></main>
+<script>
+const colors=['#d95588','#a77ad3','#ef92af','#bc62a3'];const rand=(a,b)=>a+Math.random()*(b-a);const pick=a=>a[Math.floor(Math.random()*a.length)];const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function floatHeart(){const e=document.createElement('span');e.className='particle';e.setAttribute('aria-hidden','true');e.textContent=pick(['♥','♡','✦','✧']);e.style.cssText=`--left:${rand(0,100)}%;--duration:${rand(6,12)}s;--size:${rand(14,34)}px;--drift:${rand(-70,70)}px;--color:${pick(colors)}`;document.body.append(e);setTimeout(()=>e.remove(),12500)}
+if(!reduced){setInterval(floatHeart,450);for(let i=0;i<10;i++)setTimeout(floatHeart,i*120)}
+document.getElementById('love').addEventListener('click',()=>{document.getElementById('note').textContent='¡Que todos tus deseos se hagan realidad! 💗';if(reduced)return;for(let i=0;i<45;i++){const e=document.createElement('span');e.className='burst';e.setAttribute('aria-hidden','true');e.textContent=pick(['♥','♡','✦']);e.style.cssText=`--x:${rand(-innerWidth*.48,innerWidth*.48)}px;--y:${rand(-innerHeight*.5,innerHeight*.4)}px;--r:${rand(-180,180)}deg;--size:${rand(14,32)}px;--color:${pick(colors)}`;document.body.append(e);setTimeout(()=>e.remove(),1900)}});
+</script>
+<script>const song=document.getElementById('song'), mb=document.getElementById('musicButton'); song.addEventListener('error',()=>document.getElementById('musicStatus').textContent='No se pudo cargar musica.mp3. Comprueba que esté junto a index.html.');mb.addEventListener('click',async()=>{if(!song.paused){song.pause();return}try{await song.play();document.getElementById('musicStatus').textContent=''}catch(e){document.getElementById('musicStatus').textContent='Usa el control de reproducción para escuchar la canción.'}});song.addEventListener('play',()=>mb.textContent='❚❚ Pausar música');song.addEventListener('pause',()=>mb.textContent='♫ Escucha esto, es para ti ♥');song.addEventListener('ended',()=>mb.textContent='♫ Escuchar nuevamente ♥');</script></body>
+</html>
